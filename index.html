@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Well and Healthy Mozambique</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background: #000;
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+
+        body.light-mode {
+            background: #fff;
+            color: #000;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+        }
+
+        body.light-mode .navbar {
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        .menu-btn {
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .mode-toggle {
+            padding: 10px 20px;
+            background: #fff;
+            color: #000;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        body.light-mode .mode-toggle {
+            background: #000;
+            color: #fff;
+        }
+
+        .nav-menu {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 250px;
+            height: 100%;
+            background: #000;
+            padding: 60px 20px;
+            transition: left 0.3s ease;
+        }
+
+        body.light-mode .nav-menu {
+            background: #fff;
+            border-right: 1px solid #000;
+        }
+
+        .nav-menu.active {
+            left: 0;
+        }
+
+        .nav-menu ul {
+            list-style: none;
+        }
+
+        .nav-menu ul li {
+            margin: 20px 0;
+        }
+
+        .nav-menu ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 18px;
+            transition: color 0.3s;
+        }
+
+        body.light-mode .nav-menu ul li a {
+            color: #000;
+        }
+
+        .nav-menu ul li a:hover {
+            color: #ccc;
+        }
+
+        body.light-mode .nav-menu ul li a:hover {
+            color: #666;
+        }
+
+        /* Sections */
+        section {
+            padding: 100px 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        h1, h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        p {
+            max-width: 800px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .cta-button {
+            padding: 15px 30px;
+            background: #fff;
+            color: #000;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.3s;
+            margin-top: 20px;
+        }
+
+        body.light-mode .cta-button {
+            background: #000;
+            color: #fff;
+        }
+
+        .cta-button:hover {
+            background: #ccc;
+            transform: translateY(-3px);
+        }
+
+        body.light-mode .cta-button:hover {
+            background: #333;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .product-card {
+            background: #1a1a1a;
+            padding: 20px;
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+
+        body.light-mode .product-card {
+            background: #f0f0f0;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        .product-card h3 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        .product-card p {
+            font-size: 1em;
+        }
+
+        .buy-button {
+            display: inline-block;
+            padding: 12px 25px;
+            background: #fff;
+            color: #000;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 1em;
+            font-weight: bold;
+            transition: background 0.3s, transform 0.3s;
+            margin-top: 15px;
+        }
+
+        body.light-mode .buy-button {
+            background: #000;
+            color: #fff;
+        }
+
+        .buy-button:hover {
+            background: #ccc;
+            transform: translateY(-3px);
+        }
+
+        body.light-mode .buy-button:hover {
+            background: #333;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background: #000;
+            color: #fff;
+        }
+
+        body.light-mode .contact-form input,
+        body.light-mode .contact-form textarea {
+            background: #fff;
+            color: #000;
+            border: 1px solid #000;
+        }
+
+        .contact-form button {
+            padding: 10px 20px;
+            background: #fff;
+            color: #000;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        body.light-mode .contact-form button {
+            background: #000;
+            color: #fff;
+        }
+
+        /* Footer */
+        footer {
+            background: #000;
+            color: #fff;
+            padding: 50px 20px;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+
+        body.light-mode footer {
+            background: #f0f0f0;
+            color: #000;
+        }
+
+        .footer-column {
+            margin: 20px;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 15px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin: 10px 0;
+        }
+
+        .footer-column ul li a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        body.light-mode .footer-column ul li a {
+            color: #000;
+        }
+
+        .footer-column ul li a:hover {
+            color: #ccc;
+        }
+
+        body.light-mode .footer-column ul li a:hover {
+            color: #666;
+        }
+        /* Estilização dos links de redes sociais */
+        .social-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .social-icon {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1em;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        body.light-mode .social-icon {
+            color: #000;
+        }
+
+        .social-icon:hover {
+            color: #ccc;
+        }
+
+        body.light-mode .social-icon:hover {
+            color: #666;
+        }
+
+        /* Ícones estilizados (usando pseudo-elementos, substitua por ícones reais se preferir) */
+        .social-icon.youtube::before {
+            content: '';
+        }
+        .social-icon.tiktok::before {
+            content: '';
+        }
+        .social-icon.facebook::before {
+            content: '';
+        }
+        .social-icon.whatsapp::before {
+            content: '';
+        }
+        .social-icon.instagram::before {
+            content: '';
+        }
+        .social-icon.telegram::before {
+            content: '';
+        }
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 10px;
+            }
+
+            h1, h2 {
+                font-size: 2em;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            footer {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="menu-btn">☰</div>
+        <button class="mode-toggle">Modo Claro</button>
+    </nav>
+    <div class="nav-menu">
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#sobre">Sobre Nós</a></li>
+            <li><a href="#produtos">Produtos e Serviços</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </div>
+
+    <!-- Home -->
+    <section id="home">
+        <h1>Bem-vindo à Well and Healthy Mozambique</h1>
+        <p>Transforme sua vida com saúde acessível e sustentável. Nossos eBooks e serviços, baseados em ciência e experiência, ajudam pessoas em todo o mundo a alcançar suas metas de bem-estar sem dietas malucas ou métodos duvidosos.</p>
+        <button class="cta-button">Conheça Nossos Produtos</button>
+    </section>
+
+    <!-- Sobre Nós -->
+    <section id="sobre">
+        <h2>Sobre Nós</h2>
+        <p>Fundada em 2016 pelo Dr. Carlos Pinga, nutricionista formado pela Universidade Eduardo Mondlane, a Well and Healthy Mozambique nasceu de uma ideia simples: desmistificar a saúde. O que começou como uma nota para responder a pedidos de "receitas mágicas" evoluiu para eBooks, serviços personalizados e uma comunidade global de mais de 2.000 pessoas. Nossa equipe de nutricionistas, psicólogos e professores de educação física, apoiada por mais de 30 agentes, está pronta para guiá-lo em sua jornada para uma vida mais saudável e plena, com soluções baseadas em ciência e adaptadas às suas necessidades.</p>
+    </section>
+
+    <!-- Produtos e Serviços -->
+    <section id="produtos">
+        <h2>Produtos e Serviços</h2>
+        <p>Descubra nossos eBooks e serviços personalizados, criados para inspirar e guiar você rumo a uma vida mais saudável, com resultados reais e duradouros.</p>
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="ebook1.jpg" alt="eBook Nutrição">
+                <h3>eBook: Nutrição Sustentável</h3>
+                <p>Um guia prático para uma alimentação equilibrada, com dicas baseadas em ciência para melhorar sua saúde sem complicações.</p>
+                <a href="https://seusite.com/checkout/ebook1" class="buy-button">Comprar Agora</a>
+            </div>
+            <div class="product-card">
+                <img src="ebook2.jpg" alt="eBook Fitness">
+                <h3>eBook: Fitness para Todos</h3>
+                <p>Treinos acessíveis e eficazes para fazer em casa, projetados para todos os níveis de condicionamento físico.</p>
+                <a href="https://seusite.com/checkout/ebook2" class="buy-button">Comprar Agora</a>
+            </div>
+            <div class="product-card">
+                <img src="service1.jpg" alt="Consultoria">
+                <h3>Consultoria Personalizada</h3>
+                <p>Acompanhamento com nossa equipe de especialistas (nutricionistas, psicólogos e educadores físicos) para atingir seus objetivos de saúde.</p>
+                <a href="https://seusite.com/checkout/consultoria" class="buy-button">Saiba Mais</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto">
+        <h2>Contacto</h2>
+        <p>Junte-se a milhares de pessoas que estão transformando suas vidas com saúde e bem-estar. Entre em contato e comece sua jornada hoje!</p>
+        <form class="contact-form">
+            <input type="text" placeholder="Nome" required>
+            <input type="email" placeholder="Email" required>
+            <textarea placeholder="Mensagem" rows="5" required></textarea>
+            <button type="submit">Enviar</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+<!-- Footer -->
+<footer>
+    <div class="footer-column">
+        <h3>Well and Healthy Mozambique</h3>
+        <p>Promovendo saúde acessível e sustentável desde 2016, impactando vidas em Moçambique e no mundo.</p>
+    </div>
+    <div class="footer-column">
+        <h3>Links Úteis</h3>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#sobre">Sobre Nós</a></li>
+            <li><a href="#produtos">Produtos e Serviços</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+        </ul>
+    </div>
+    <div class="footer-column">
+        <h3>Mapa do Site</h3>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#sobre">Sobre Nós</a></li>
+            <li><a href="#produtos">Produtos e Serviços</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+        </ul>
+    </div>
+    <div class="footer-column">
+        <h3>Siga-nos</h3>
+            <ul class="social-links">
+                <li><a href="https://youtube.com/@wellandhealthy" target="_blank" class="social-icon youtube"><i class="fab fa-youtube"></i> YouTube</a></li>
+                <li><a href="https://tiktok.com/@wellandhealthy" target="_blank" class="social-icon tiktok"><i class="fab fa-tiktok"></i> TikTok</a></li>
+                <li><a href="https://facebook.com/wellandhealthy" target="_blank" class="social-icon facebook"><i class="fab fa-facebook"></i> Facebook</a></li>
+                <li><a href="https://wa.me/258123456789" target="_blank" class="social-icon whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp</a></li>
+                <li><a href="https://instagram.com/wellandhealthy" target="_blank" class="social-icon instagram"><i class="fab fa-instagram"></i> Instagram</a></li>
+                <li><a href="https://t.me/wellandhealthy" target="_blank" class="social-icon telegram"><i class="fab fa-telegram"></i> Telegram</a></li>
+            </ul>
+    </div>
+    <div class="footer-column">
+        <h3>Contacto</h3>
+        <p>Email: info@wellandhealthy.co.mz</p>
+        <p>Telefone: +258 123 456 789</p>
+    </div>
+</footer>
+    <script>
+        // Menu Hamburger
+        document.querySelector('.menu-btn').addEventListener('click', () => {
+            document.querySelector('.nav-menu').classList.toggle('active');
+        });
+
+        // Modo Claro/Escuro
+        document.querySelector('.mode-toggle').addEventListener('click', () => {
+            document.body.classList.toggle('light-mode');
+            const modeText = document.body.classList.contains('light-mode') ? 'Modo Escuro' : 'Modo Claro';
+            document.querySelector('.mode-toggle').textContent = modeText;
+        });
+
+        // Smooth Scroll para links e botões
+        document.querySelectorAll('a[href^="#"], .cta-button').forEach(element => {
+            element.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href') || '#produtos';
+                document.querySelector(targetId).scrollIntoView({
+                    behavior: 'smooth'
+                });
+                document.querySelector('.nav-menu').classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>

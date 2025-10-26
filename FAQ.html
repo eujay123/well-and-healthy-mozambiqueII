@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - Well and Healthy Mozambique</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background: #000;
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+
+        body.light-mode {
+            background: #fff;
+            color: #000;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+        }
+
+        body.light-mode .navbar {
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        .menu-btn {
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .mode-toggle {
+            padding: 10px 20px;
+            background: #fff;
+            color: #000;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        body.light-mode .mode-toggle {
+            background: #000;
+            color: #fff;
+        }
+
+        .nav-menu {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 250px;
+            height: 100%;
+            background: #000;
+            padding: 60px 20px;
+            transition: left 0.3s ease;
+        }
+
+        body.light-mode .nav-menu {
+            background: #fff;
+            border-right: 1px solid #000;
+        }
+
+        .nav-menu.active {
+            left: 0;
+        }
+
+        .nav-menu ul {
+            list-style: none;
+        }
+
+        .nav-menu ul li {
+            margin: 20px 0;
+        }
+
+        .nav-menu ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 18px;
+            transition: color 0.3s;
+        }
+
+        body.light-mode .nav-menu ul li a {
+            color: #000;
+        }
+
+        .nav-menu ul li a:hover {
+            color: #ccc;
+        }
+
+        body.light-mode .nav-menu ul li a:hover {
+            color: #666;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            padding: 100px 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .search-container {
+            max-width: 800px;
+            width: 100%;
+            margin-bottom: 30px;
+        }
+
+        .search-container input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background: #000;
+            color: #fff;
+            font-size: 1em;
+        }
+
+        body.light-mode .search-container input {
+            background: #fff;
+            color: #000;
+            border: 1px solid #000;
+        }
+
+        .faq-list {
+            max-width: 800px;
+            width: 100%;
+            text-align: left;
+        }
+
+        .faq-item {
+            margin: 20px 0;
+            padding: 15px;
+            background: #1a1a1a;
+            border-radius: 5px;
+            transition: transform 0.3s;
+        }
+
+        body.light-mode .faq-item {
+            background: #f0f0f0;
+        }
+
+        .faq-item:hover {
+            transform: translateY(-3px);
+        }
+
+        .faq-item h3 {
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        .faq-item p {
+            font-size: 1em;
+            line-height: 1.6;
+        }
+
+        .no-results {
+            display: none;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .no-results p {
+            font-size: 1.1em;
+        }
+
+        .no-results a {
+            color: #fff;
+            text-decoration: underline;
+        }
+
+        body.light-mode .no-results a {
+            color: #000;
+        }
+
+        /* Footer */
+        footer {
+            background: #000;
+            color: #fff;
+            padding: 50px 20px;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+
+        body.light-mode footer {
+            background: #f0f0f0;
+            color: #000;
+        }
+
+        .footer-column {
+            margin: 20px;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 15px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin: 10px 0;
+        }
+
+        .footer-column ul li a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        body.light-mode .footer-column ul li a {
+            color: #000;
+        }
+
+        .footer-column ul li a:hover {
+            color: #ccc;
+        }
+
+        body.light-mode .footer-column ul li a:hover {
+            color: #666;
+        }
+
+        .social-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .social-icon {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1em;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        body.light-mode .social-icon {
+            color: #000;
+        }
+
+        .social-icon:hover {
+            color: #ccc;
+        }
+
+        body.light-mode .social-icon:hover {
+            color: #666;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 10px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            footer {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="menu-btn">☰</div>
+        <button class="mode-toggle">Modo Claro</button>
+    </nav>
+    <div class="nav-menu">
+        <ul>
+            <li><a href="index.html#home">Home</a></li>
+            <li><a href="index.html#sobre">Sobre Nós</a></li>
+            <li><a href="index.html#produtos">Produtos e Serviços</a></li>
+            <li><a href="index.html#contacto">Contacto</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+        </ul>
+    </div>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <h1>Perguntas Frequentes</h1>
+        <div class="search-container">
+            <input type="text" id="faq-search" placeholder="Pesquise sua dúvida...">
+        </div>
+        <div class="no-results" id="no-results">
+            <p>😔 Desculpe, no momento não temos uma resposta para sua dúvida. Envie sua pergunta para <a href="mailto:info@wellandhealthy.co.mz">info@wellandhealthy.co.mz</a>.</p>
+        </div>
+        <div class="faq-list" id="faq-list">
+            <div class="faq-item">
+                <h3>Como recebo meu eBook após a compra?</h3>
+                <p>Após a confirmação do pagamento, você receberá um link de download por email em até 24 horas.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Os serviços de consultoria são presenciais ou online?</h3>
+                <p>Nossas consultorias são 100% online, com sessões personalizadas via videochamada, adaptadas às suas necessidades.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Quais métodos de pagamento são aceitos?</h3>
+                <p>Aceitamos M-Pesa, cartões de crédito e transferências bancárias. Entre em contato para mais detalhes.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Os eBooks são adequados para iniciantes?</h3>
+                <p>Sim, nossos eBooks são projetados para todos os níveis, com instruções claras e baseadas em ciência.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Posso acessar os eBooks em qualquer dispositivo?</h3>
+                <p>Sim, nossos eBooks são fornecidos em formato PDF, compatível com smartphones, tablets e computadores.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Como funciona a consultoria personalizada?</h3>
+                <p>Você será atendido por nossa equipe de nutricionistas, psicólogos ou educadores físicos, que criará um plano sob medida após uma avaliação inicial.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Os serviços são disponíveis fora de Moçambique?</h3>
+                <p>Sim, atendemos clientes globalmente com consultorias online e eBooks digitais.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Quanto tempo leva para ver resultados com os programas?</h3>
+                <p>Os resultados variam, mas com consistência, muitos clientes notam mudanças em 4 a 8 semanas.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Os eBooks incluem receitas locais de Moçambique?</h3>
+                <p>Sim, nossos eBooks de nutrição oferecem receitas adaptadas com ingredientes locais, práticas e saudáveis.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Posso cancelar minha consultoria?</h3>
+                <p>Sim, oferecemos uma política de cancelamento flexível. Consulte os termos no momento da compra.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Os treinos do eBook de fitness exigem equipamentos?</h3>
+                <p>Não, nossos treinos são projetados para usar o peso do corpo ou equipamentos simples, como garrafas de água.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Como entro em contato com a equipe de suporte?</h3>
+                <p>Envie um email para info@wellandhealthy.co.mz ou use nosso formulário de contato na página inicial.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Vocês oferecem reembolsos para eBooks?</h3>
+                <p>Oferecemos reembolsos em até 7 dias, desde que o eBook não tenha sido baixado. Consulte nossa política.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Os serviços são adequados para idosos?</h3>
+                <p>Sim, nossos programas são personalizados para todas as idades, incluindo idosos, com ajustes para mobilidade.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Como agendo uma consulta com um especialista?</h3>
+                <p>Após a compra, você receberá um email com instruções para agendar sua consulta online.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Os eBooks estão disponíveis em outros idiomas?</h3>
+                <p>Atualmente, nossos eBooks estão em português, mas estamos trabalhando em traduções para inglês.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Vocês oferecem programas para ganho de peso?</h3>
+                <p>Sim, nossos eBooks e consultorias incluem planos para ganho de peso saudável, com foco em nutrição e exercícios.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Como acompanho meu progresso com a consultoria?</h3>
+                <p>Nossos especialistas fornecem ferramentas de acompanhamento, como planilhas e check-ins regulares.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Posso comprar um eBook como presente?</h3>
+                <p>Sim, oferecemos opções de presente. Entre em contato para configurar um voucher.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Vocês têm programas para saúde mental?</h3>
+                <p>Sim, nossa equipe de psicólogos oferece suporte para bem-estar mental, integrado às consultorias.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-column">
+            <h3>Well and Healthy Mozambique</h3>
+            <p>Promovendo saúde acessível e sustentável desde 2016, impactando vidas em Moçambique e no mundo.</p>
+        </div>
+        <div class="footer-column">
+            <h3>Links Úteis</h3>
+            <ul>
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="index.html#sobre">Sobre Nós</a></li>
+                <li><a href="index.html#produtos">Produtos e Serviços</a></li>
+                <li><a href="index.html#contacto">Contacto</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h3>Mapa do Site</h3>
+            <ul>
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="index.html#sobre">Sobre Nós</a></li>
+                <li><a href="index.html#produtos">Produtos e Serviços</a></li>
+                <li><a href="index.html#contacto">Contacto</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h3>Siga-nos</h3>
+            <ul class="social-links">
+                <li><a href="https://youtube.com/@wellandhealthy" target="_blank" class="social-icon youtube"><i class="fab fa-youtube"></i> YouTube</a></li>
+                <li><a href="https://tiktok.com/@wellandhealthy" target="_blank" class="social-icon tiktok"><i class="fab fa-tiktok"></i> TikTok</a></li>
+                <li><a href="https://facebook.com/wellandhealthy" target="_blank" class="social-icon facebook"><i class="fab fa-facebook"></i> Facebook</a></li>
+                <li><a href="https://wa.me/258123456789" target="_blank" class="social-icon whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp</a></li>
+                <li><a href="https://instagram.com/wellandhealthy" target="_blank" class="social-icon instagram"><i class="fab fa-instagram"></i> Instagram</a></li>
+                <li><a href="https://t.me/wellandhealthy" target="_blank" class="social-icon telegram"><i class="fab fa-telegram"></i> Telegram</a></li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h3>Contacto</h3>
+            <p>Email: info@wellandhealthy.co.mz</p>
+            <p>Telefone: +258 123 456 789</p>
+        </div>
+    </footer>
+
+    <script>
+        // Menu Hamburger
+        document.querySelector('.menu-btn').addEventListener('click', () => {
+            document.querySelector('.nav-menu').classList.toggle('active');
+        });
+
+        // Modo Claro/Escuro
+        document.querySelector('.mode-toggle').addEventListener('click', () => {
+            document.body.classList.toggle('light-mode');
+            const modeText = document.body.classList.contains('light-mode') ? 'Modo Escuro' : 'Modo Claro';
+            document.querySelector('.mode-toggle').textContent = modeText;
+        });
+
+        // Mecanismo de Busca
+        document.getElementById('faq-search').addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            const faqItems = document.querySelectorAll('.faq-item');
+            const noResults = document.getElementById('no-results');
+            let hasResults = false;
+
+            faqItems.forEach(item => {
+                const question = item.querySelector('h3').textContent.toLowerCase();
+                const answer = item.querySelector('p').textContent.toLowerCase();
+                if (question.includes(searchTerm) || answer.includes(searchTerm)) {
+                    item.style.display = 'block';
+                    hasResults = true;
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+
+            noResults.style.display = hasResults ? 'none' : 'block';
+        });
+    </script>
+</body>
+</html>
